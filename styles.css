@@ -1,0 +1,115 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #183a32;
+  background: #f4f7f3;
+  --verde: #176347;
+  --borda: #d8e4dc;
+  --texto-suave: #456257;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h2 { font-size: 1.15rem; }
+a { color: inherit; }
+button, select, input { font: inherit; }
+:focus-visible { outline: 3px solid #a95b00; outline-offset: 3px; }
+
+.limite { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+.topo { background: #153a33; color: #fff; }
+.barra, .barra nav, .rodape, .cabecalho-historico {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.barra { min-height: 68px; padding-block: .75rem; }
+.marca { font-size: 1.25rem; font-weight: 750; text-decoration: none; }
+.marca span { color: #a8e8bd; margin-right: .35rem; }
+.barra nav a { text-underline-offset: .25rem; }
+.introducao {
+  margin-block: 2rem 1.25rem;
+  padding: clamp(1.4rem, 4vw, 3rem);
+  background: #dff1e5;
+  border: 1px solid #ccdfd2;
+  border-radius: 24px;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.055em; line-height: 1.05; }
+.introducao p { margin-top: .8rem; color: var(--texto-suave); }
+.demo { font-size: .85rem; font-weight: 700; }
+.indicadores, .painel { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.indicadores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.painel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+.cartao, .indicadores article {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  padding: clamp(1rem, 2.6vw, 1.65rem);
+  min-width: 0;
+}
+.indicadores h2 { font-size: .9rem; }
+.indicadores p { margin-block: .35rem; font-size: clamp(1.2rem, 3vw, 1.9rem); font-weight: 750; }
+small, .apoio { color: var(--texto-suave); }
+.apoio { margin-top: .5rem; }
+form label { display: block; margin: 1rem 0 .35rem; font-weight: 650; }
+input, select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #9ab3a4;
+  border-radius: 8px;
+  padding: .55rem .7rem;
+  color: inherit;
+  background: #fbfdfb;
+}
+.acoes-form { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.15rem; }
+button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: .6rem .95rem;
+  min-height: 42px;
+  background: var(--verde);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { filter: brightness(.9); }
+.secundario { background: #edf5ef; color: #204538; border-color: #cfdfd4; }
+.perigo { background: #962d38; }
+#status:not(:empty) { margin-top: .85rem; font-size: .92rem; }
+.grafico {
+  display: flex;
+  align-items: end;
+  gap: clamp(.25rem, 1vw, .85rem);
+  padding: 0;
+  margin: 1.35rem 0 0;
+  list-style: none;
+  border-bottom: 1px solid var(--borda);
+}
+.grafico li { flex: 1; min-width: 0; display: grid; gap: .35rem; text-align: center; font-size: clamp(.65rem, 1.5vw, .85rem); }
+.coluna { width: min(100%, 52px); margin-inline: auto; background: #328460; border-radius: 8px 8px 0 0; }
+.grafico li:last-child .coluna { background: #154b3a; }
+.grafico time { color: var(--texto-suave); padding-bottom: .4rem; }
+.cabecalho-historico label { display: block; font-size: .85rem; margin-bottom: .3rem; }
+.rolagem { overflow-x: auto; margin-top: .85rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .7rem .6rem; border-bottom: 1px solid var(--borda); }
+th { background: #edf5ef; font-size: .86rem; }
+td:first-child { white-space: nowrap; }
+.acoes-linha { display: flex; gap: .4rem; flex-wrap: wrap; }
+.acoes-linha button { font-size: .83rem; }
+.rodape { padding-block: 1.4rem; color: var(--texto-suave); font-size: .88rem; }
+dialog { max-width: min(400px, calc(100% - 2rem)); border: 1px solid var(--borda); border-radius: 16px; padding: 1.5rem; color: inherit; }
+dialog p { margin-top: .65rem; }
+dialog::backdrop { background: #132b25a8; }
+
+@media (max-width: 720px) {
+  .painel { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .indicadores { grid-template-columns: 1fr; }
+}

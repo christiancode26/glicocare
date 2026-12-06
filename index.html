@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a33">
+  <title>Glicocare | Diário de glicemia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="limite barra">
+      <a class="marca" href="./"><span aria-hidden="true">✚</span> Glicocare</a>
+      <nav aria-label="Navegação principal">
+        <a href="#registro">Registrar</a>
+        <a href="#historico">Histórico</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="limite">
+    <section class="introducao" aria-labelledby="titulo">
+      <h1 id="titulo">Diário de glicemia</h1>
+      <p>Registre suas medições e acompanhe a evolução ao longo dos dias.</p>
+      <p class="demo">Projeto de portfólio · Use dados fictícios</p>
+    </section>
+
+    <section class="indicadores" aria-label="Resumo das medições">
+      <article><h2>Última medição</h2><p id="ultima">—</p><small id="data-ultima"></small></article>
+      <article><h2>Média das medições</h2><p id="media">—</p><small>Todos os registros</small></article>
+      <article><h2>Total de registros</h2><p id="total">0</p><small>Medições no diário</small></article>
+    </section>
+
+    <div class="painel">
+      <section class="cartao" id="registro">
+        <h2 id="titulo-form">Nova medição</h2>
+        <form id="formulario">
+          <label for="valor">Glicemia (mg/dL)</label>
+          <input id="valor" name="valor" type="number" min="0.1" step="0.1" required placeholder="Ex. 105">
+          <label for="momento">Data e hora</label>
+          <input id="momento" name="momento" type="datetime-local" required>
+          <label for="contexto">Contexto</label>
+          <select id="contexto" name="contexto">
+            <option>Jejum</option>
+            <option>Antes da refeição</option>
+            <option>Após a refeição</option>
+            <option>Outro</option>
+          </select>
+          <div class="acoes-form">
+            <button id="enviar" type="submit">Registrar</button>
+            <button id="cancelar" class="secundario" type="button" hidden>Cancelar</button>
+          </div>
+        </form>
+        <p id="status" role="status" aria-atomic="true"></p>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-grafico">
+        <h2 id="titulo-grafico">Medições recentes</h2>
+        <p class="apoio">Até 7 registros em ordem cronológica · mg/dL</p>
+        <ul id="grafico" class="grafico" aria-label="Valores das medições recentes"></ul>
+        <p id="grafico-vazio" class="apoio" hidden>Registre uma medição para ver o gráfico.</p>
+      </section>
+    </div>
+
+    <section class="cartao historico" id="historico">
+      <div class="cabecalho-historico">
+        <h2 tabindex="-1" id="titulo-historico">Histórico</h2>
+        <div><label for="filtro">Filtrar por contexto</label>
+          <select id="filtro">
+            <option value="">Todos</option>
+            <option>Jejum</option>
+            <option>Antes da refeição</option>
+            <option>Após a refeição</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+      <p id="historico-vazio" class="apoio" hidden></p>
+      <div id="tabela" class="rolagem">
+        <table aria-labelledby="titulo-historico">
+          <thead><tr><th scope="col">Data e hora</th><th scope="col">Glicemia</th><th scope="col">Contexto</th><th scope="col">Ações</th></tr></thead>
+          <tbody id="registros"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="limite rodape">
+    <p>Glicocare · Demonstração educacional</p>
+  </footer>
+
+  <dialog id="dialogo" aria-labelledby="titulo-dialogo">
+    <h2 id="titulo-dialogo">Excluir medição?</h2>
+    <p id="descricao-exclusao"></p>
+    <form method="dialog" class="acoes-form">
+      <button class="secundario" value="cancelar" autofocus>Cancelar</button>
+      <button class="perigo" value="excluir">Excluir</button>
+    </form>
+  </dialog>
+</body>
+</html>
