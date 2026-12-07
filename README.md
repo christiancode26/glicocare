@@ -7,4 +7,4 @@ Dentre suas funcionalidades as principais são:
 -Sugestões de alimentação com base na media da glicemia do usuário.
 
 
-Tecnologias utilizadas: HTML, CSS, JavaScript.
+Tecnologias utilizadas: HTML, CSS, JavaScript, React, Node.js, JSON
